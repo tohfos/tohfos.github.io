@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Shehata — AI Engineer &amp; R&amp;D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:     #0D1117;
+    --surface: #131920;
+    --panel:   #1C2531;
+    --wire:    #263142;
+    --dim:     #4A6080;
+    --muted:   #7A95B0;
+    --body:    #B8CCDE;
+    --head:    #DDE8F2;
+    --accent:  #3A8EF6;
+    --accent2: #1A6EDC;
+    --white:   #F0F6FF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--body);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Layout ── */
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13, 17, 23, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--wire);
+  }
+
+  nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+  }
+
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── Hero ── */
+  #hero {
+    padding: 160px 0 100px;
+    border-bottom: 1px solid var(--wire);
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 60px;
+    align-items: end;
+  }
+
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 32px;
+  }
+
+  .hero-name span {
+    display: block;
+    color: var(--accent);
+  }
+
+  .hero-role {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--head);
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-summary {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.75;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-self: end;
+    padding-bottom: 8px;
+  }
+
+  .hero-links a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 10px 14px;
+    border: 1px solid var(--wire);
+    background: var(--surface);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .hero-links a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-links a svg { flex-shrink: 0; }
+
+  /* ── Section base ── */
+  section { padding: 80px 0; border-bottom: 1px solid var(--wire); }
+
+  .section-label {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    margin-bottom: 40px;
+  }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 600;
+    color: var(--head);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-bottom: 48px;
+  }
+
+  /* ── Experience ── */
+  .experience-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px 48px;
+    padding: 32px 0;
+    border-top: 1px solid var(--wire);
+  }
+
+  .experience-item:first-of-type { border-top: none; }
+
+  .exp-meta {
+    padding-top: 2px;
+  }
+
+  .exp-date {
+    font-size: 12px;
+    color: var(--dim);
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+  }
+
+  .exp-org {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .exp-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--head);
+    margin-bottom: 12px;
+    letter-spacing: -0.015em;
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .exp-bullets li {
+    font-size: 14px;
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .exp-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 10px;
+    width: 5px; height: 1px;
+    background: var(--dim);
+  }
+
+  /* ── Projects ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--wire);
+    border: 1px solid var(--wire);
+  }
+
+  .project-card {
+    background: var(--surface);
+    padding: 28px 32px;
+    transition: background 0.2s;
+  }
+
+  .project-card:hover { background: var(--panel); }
+
+  .project-card.featured {
+    grid-column: 1 / -1;
+    background: var(--panel);
+    border-bottom: 1px solid var(--wire);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .project-tag {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+  }
+
+  .project-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--head);
+    margin-bottom: 10px;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+
+  .project-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 16px;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--dim);
+    background: var(--ink);
+    border: 1px solid var(--wire);
+    padding: 3px 8px;
+    letter-spacing: 0.03em;
+  }
+
+  .proj-links { display: flex; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+
+  .proj-link {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+
+  .proj-links .proj-link { margin-top: 0; }
+  .proj-link:hover { color: var(--white); }
+
+  .featured .project-stat-block {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--dim);
+    margin-top: 4px;
+  }
+
+  /* ── Skills ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--wire);
+    border: 1px solid var(--wire);
+  }
+
+  .skill-group {
+    background: var(--surface);
+    padding: 28px 28px;
+  }
+
+  .skill-group-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--head);
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .skill-item {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ── Education ── */
+  .edu-block {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 24px 48px;
+    padding: 32px 0;
+    border-top: 1px solid var(--wire);
+  }
+
+  .edu-block:first-of-type { border-top: none; }
+
+  /* ── Awards ── */
+  .award-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px 0;
+    border-top: 1px solid var(--wire);
+  }
+
+  .award-item:first-of-type { border-top: none; }
+
+  .award-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--panel);
+    border: 1px solid var(--wire);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--accent);
+    font-size: 16px;
+  }
+
+  .award-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--head);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+
+  .award-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* ── Footer / Contact ── */
+  #contact {
+    padding: 80px 0;
+    border-bottom: none;
+  }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 600;
+    color: var(--head);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    margin-bottom: 16px;
+  }
+
+  .contact-sub {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 340px;
+    line-height: 1.7;
+  }
+
+  .contact-items {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .contact-row a {
+    font-size: 14px;
+    color: var(--body);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-row a:hover { color: var(--accent); }
+
+  .contact-row svg { color: var(--dim); flex-shrink: 0; }
+
+  footer {
+    padding: 20px 0;
+    border-top: 1px solid var(--wire);
+  }
+
+  footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--dim);
+  }
+
+  /* ── Page load animation ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-name  { animation: fadeUp 0.6s ease both; }
+  .hero-role  { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-summary { animation: fadeUp 0.6s 0.18s ease both; }
+  .hero-links { animation: fadeUp 0.6s 0.22s ease both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-name, .hero-role, .hero-summary, .hero-links { animation: none; }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    nav .nav-links { display: none; }
+
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-links { flex-direction: row; flex-wrap: wrap; }
+    .hero-links a { flex: 1 1 auto; min-width: 160px; }
+
+    .experience-item,
+    .edu-block { grid-template-columns: 1fr; gap: 8px; }
+
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: 1; display: block; }
+    .featured .project-stat-block { flex-direction: row; flex-wrap: wrap; margin-top: 24px; }
+
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+
+    footer .container { flex-direction: column; gap: 8px; text-align: center; }
+  }
+
+  @media (max-width: 480px) {
+    .container { padding: 0 20px; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="container">
+    <a href="#hero" class="nav-logo">AS</a>
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <h1 class="hero-name">Ahmed<span>Shehata</span></h1>
+        <p class="hero-role">AI Engineer &amp; R&amp;D</p>
+        <p class="hero-summary">Data Science–focused CS graduate building at the intersection of applied machine learning and generative AI. Authored LIDA++, an explainability layer for LLM-generated charts, as my B.Sc. thesis. Seeking AI Engineer and research roles where rigor and production impact go together.</p>
+      </div>
+      <div class="hero-links">
+        <a href="mailto:shehata.ahmad04@gmail.com">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          shehata.ahmad04@gmail.com
+        </a>
+        <a href="https://linkedin.com/in/ahmed-shehata-helloworld" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/ahmed-shehata-helloworld
+        </a>
+        <a href="https://github.com/tohfos" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          github.com/tohfos
+        </a>
+        <a href="tel:+201552780073">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9A16 16 0 0 0 15 16.09l1.15-.88a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +20 155 278 0073
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label">Experience</p>
+
+    <div class="experience-item">
+      <div class="exp-meta">
+        <p class="exp-date">Feb 2025 – Jun 2025</p>
+        <p class="exp-org">Money Fellows</p>
+      </div>
+      <div>
+        <p class="exp-title">AI Engineer Intern — Computer Vision &amp; Generative AI</p>
+        <ul class="exp-bullets">
+          <li>Benchmarked OCR engines (PyTesseract, EasyOCR, Gemma 3, AIN) using CER/WER metrics to select the optimal solution for internal document-automation pipelines.</li>
+          <li>Prototyped document detection and image-quality assessment (YOLO, BRISQUE, NIQE), then ported the pipeline to Kotlin for production deployment on the company's mobile platform.</li>
+          <li>Evaluated local LLM hosting options (Ollama, LM Studio) and contributed to production chatbot architecture discussions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="experience-item">
+      <div class="exp-meta">
+        <p class="exp-date">Sep 2022 – Feb 2024</p>
+        <p class="exp-org">German International University</p>
+      </div>
+      <div>
+        <p class="exp-title">Junior Teaching Assistant</p>
+        <ul class="exp-bullets">
+          <li>Taught C++ fundamentals and object-oriented programming — classes, inheritance, polymorphism — to first-year engineering students.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Education here, same rhythm as experience -->
+    <p class="section-label" style="margin-top: 56px;">Education</p>
+
+    <div class="edu-block">
+      <div class="exp-meta">
+        <p class="exp-date">Oct 2021 – Present</p>
+        <p class="exp-org">German International University</p>
+      </div>
+      <div>
+        <p class="exp-title">B.Sc. Computer Science, Major: Data Science</p>
+        <ul class="exp-bullets">
+          <li>GPA 1.69 on the German scale (1.0 = highest distinction).</li>
+          <li>Thesis: <em>XAI Visualizations with LLMs</em> — developed LIDA++, an extension of Microsoft's LIDA that layers structured explanations and an LLM-based five-dimension scorer onto generated charts. 75% of participants in a user study preferred LIDA++ over baseline LIDA.</li>
+          <li>Built end-to-end: FastAPI backend, Next.js / TypeScript frontend, evaluated with both local and API-based LLMs.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label">Selected Projects</p>
+    <div class="projects-grid">
+
+      <!-- Featured -->
+      <div class="project-card featured">
+        <div>
+          <p class="project-tag">B.Sc. Thesis · Research</p>
+          <h3 class="project-name">LIDA++ — Explainability for LLM-generated Charts</h3>
+          <p class="project-desc">Extended Microsoft's LIDA framework with structured chart explanations and an LLM-based scorer that evaluates generated code on five dimensions: bugs, transformation correctness, compliance, chart type, and encoding. Built as a full-stack application evaluated against both local and API-based LLMs.</p>
+          <div class="project-stack">
+            <span class="tag">FastAPI</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">OpenAI API</span>
+            <span class="tag">Ollama</span>
+            <span class="tag">XAI</span>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1dNo_DqmMAoYvKyhBGqydqkX8tfzqD1G1?usp=sharing" target="_blank" rel="noopener" class="proj-link">Paper &amp; Demo ↗</a>
+        </div>
+        <div class="project-stat-block">
+          <div class="stat">
+            <span class="stat-num">75%</span>
+            <span class="stat-label">of users preferred LIDA++ over baseline LIDA</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num">5</span>
+            <span class="stat-label">code-quality dimensions scored by the LLM evaluator</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid cards -->
+      <div class="project-card">
+        <p class="project-tag">Machine Learning</p>
+        <h3 class="project-name">Help Desk Ticket Routing</h3>
+        <p class="project-desc">Random Forest classifier routing support tickets to the most probable agent. 96% accuracy. Full MERN stack with REST API and React frontend, deployed on Vercel.</p>
+        <div class="project-stack" style="margin-top: 14px;">
+          <span class="tag">Random Forest</span><span class="tag">Node.js</span><span class="tag">React</span><span class="tag">Vercel</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/tohfos/HelpDesk-Backend/commits/Routing-Model-Feature" target="_blank" rel="noopener" class="proj-link">Backend ↗</a>
+          <a href="https://github.com/tohfos/HelpDesk-FrontEnd" target="_blank" rel="noopener" class="proj-link">Frontend ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <p class="project-tag">Computer Vision · Deep Learning</p>
+        <h3 class="project-name">Action Recognition CNN–RNN</h3>
+        <p class="project-desc">Spatial feature extraction via Xception CNN, sequence classification via RNN, trained on the UCF101 video dataset with TensorFlow and Keras.</p>
+        <div class="project-stack" style="margin-top: 14px;">
+          <span class="tag">TensorFlow</span><span class="tag">Keras</span><span class="tag">Xception</span><span class="tag">UCF101</span>
+        </div>
+        <a href="https://github.com/tohfos/VideoClassification" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+      </div>
+
+      <div class="project-card">
+        <p class="project-tag">Foundations · NumPy</p>
+        <h3 class="project-name">Neural Network from Scratch</h3>
+        <p class="project-desc">Forward propagation, backpropagation, loss computation, and gradient descent implemented in pure NumPy on MNIST — zero framework dependencies.</p>
+        <div class="project-stack" style="margin-top: 14px;">
+          <span class="tag">NumPy</span><span class="tag">MNIST</span>
+        </div>
+        <a href="https://github.com/tohfos/MNIST-Classifier-NN---pure-maths" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+      </div>
+
+      <div class="project-card">
+        <p class="project-tag">Big Data</p>
+        <h3 class="project-name">Kickstarter Success Prediction</h3>
+        <p class="project-desc">Dataset exploration and classification benchmark in Apache Spark — compared logistic regression, decision tree, random forest, and gradient-boosted trees.</p>
+        <div class="project-stack" style="margin-top: 14px;">
+          <span class="tag">Apache Spark</span><span class="tag">PySpark</span>
+        </div>
+        <a href="https://github.com/tohfos/Kickstarter-Project" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+      </div>
+
+      <div class="project-card">
+        <p class="project-tag">Cloud · Full-Stack</p>
+        <h3 class="project-name">Amenly Password Manager</h3>
+        <p class="project-desc">MERN stack deployed on AWS with custom VPC, DynamoDB, S3 storage, and load balancers for a production-grade security tool.</p>
+        <div class="project-stack" style="margin-top: 14px;">
+          <span class="tag">AWS</span><span class="tag">DynamoDB</span><span class="tag">S3</span><span class="tag">MongoDB</span>
+        </div>
+        <a href="https://github.com/tohfos/Amenly" target="_blank" rel="noopener" class="proj-link">GitHub ↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label">Skills</p>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <p class="skill-group-name">ML &amp; AI</p>
+        <div class="skill-list">
+          <span class="skill-item">TensorFlow · Keras · scikit-learn</span>
+          <span class="skill-item">YOLO · OCR (Tesseract, EasyOCR)</span>
+          <span class="skill-item">LLMs · OpenAI API · Ollama · LM Studio</span>
+          <span class="skill-item">Prompt engineering · Chain-of-thought</span>
+          <span class="skill-item">Apache Spark · NumPy · Pandas</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-name">Programming</p>
+        <div class="skill-list">
+          <span class="skill-item">Python · C++ · Java</span>
+          <span class="skill-item">JavaScript · TypeScript</span>
+          <span class="skill-item">Kotlin · C#</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-name">Web, Cloud &amp; Tools</p>
+        <div class="skill-list">
+          <span class="skill-item">FastAPI · React · Next.js · Node.js</span>
+          <span class="skill-item">MongoDB · Flutter</span>
+          <span class="skill-item">AWS: S3 · DynamoDB · VPC</span>
+          <span class="skill-item">Git</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Awards -->
+    <p class="section-label" style="margin-top: 56px;">Awards &amp; Training</p>
+
+    <div class="award-item">
+      <div class="award-icon">🥇</div>
+      <div>
+        <p class="award-title">1st Place — Exceed Hackathon</p>
+        <p class="award-desc">Built <em>Crack It!</em>, an AR game for children with autism using Unity, C#, and Vuforia. Won first place among all competing teams.</p>
+      </div>
+    </div>
+
+    <div class="award-item">
+      <div class="award-icon">✦</div>
+      <div>
+        <p class="award-title">AI Connects Workshop, Berlin</p>
+        <p class="award-desc">Attended hands-on sessions on prompt engineering (role prompting, chain-of-thought) and variational autoencoders.</p>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <p class="section-label" style="margin-top: 56px;">Languages</p>
+    <div style="display: flex; gap: 32px; flex-wrap: wrap;">
+      <div>
+        <p style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: var(--head);">Arabic</p>
+        <p style="font-size: 13px; color: var(--dim); margin-top: 2px;">Native</p>
+      </div>
+      <div>
+        <p style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: var(--head);">English</p>
+        <p style="font-size: 13px; color: var(--dim); margin-top: 2px;">IELTS 7.0</p>
+      </div>
+      <div>
+        <p style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: var(--head);">German</p>
+        <p style="font-size: 13px; color: var(--dim); margin-top: 2px;">Elementary</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div>
+        <p class="section-label">Contact</p>
+        <h2 class="contact-heading">Open to AI Engineer and research roles</h2>
+        <p class="contact-sub">If you're working on applied ML, generative AI, or R&amp;D — I'd like to hear from you.</p>
+      </div>
+      <div class="contact-items">
+        <div class="contact-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          <a href="mailto:shehata.ahmad04@gmail.com">shehata.ahmad04@gmail.com</a>
+        </div>
+        <div class="contact-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          <a href="https://linkedin.com/in/ahmed-shehata-helloworld" target="_blank" rel="noopener">linkedin.com/in/ahmed-shehata-helloworld</a>
+        </div>
+        <div class="contact-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          <a href="https://github.com/tohfos" target="_blank" rel="noopener">github.com/tohfos</a>
+        </div>
+        <div class="contact-row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9A16 16 0 0 0 15 16.09l1.15-.88a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:+201552780073">+20 155 278 0073</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Ahmed Shehata</p>
+    <p>Cairo, Egypt</p>
+  </div>
+</footer>
+
+</body>
+</html>
